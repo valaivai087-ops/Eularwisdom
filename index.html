@@ -1,0 +1,130 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Euler Life Wisdom OS</title>
+<style>
+:root{--ink:#17201b;--muted:#5a635e;--line:#d8ded8;--field:#f7f8f4;--panel:#ffffff;--green:#2f6f55;--gold:#a66b18;--red:#b24a3b;--blue:#2d638e;--violet:#6d5b9a;--shadow:0 18px 45px rgba(23,32,27,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--field);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:280px 1fr}.rail{background:#17201b;color:#eef4ec;padding:22px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;gap:12px;align-items:center;margin-bottom:22px}.mark{width:46px;height:46px;border-radius:8px;background:conic-gradient(from 20deg,#f5d27a,#87b68a,#74a6c8,#d08a73,#f5d27a);display:grid;place-items:center;color:#152018;font-weight:900;font-size:24px}.brand h1{font-size:18px;line-height:1.2;margin:0}.brand p{margin:3px 0 0;color:#b9c7bd;font-size:12px}.nav{display:grid;gap:8px}.nav button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#eef4ec;border-radius:8px;padding:12px;text-align:left;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center}.nav button.active{background:#eef4ec;color:#17201b}.sym{font-size:22px;font-weight:900}.railBlock{margin-top:22px;border-top:1px solid rgba(255,255,255,.14);padding-top:16px}.railBlock h2{font-size:13px;color:#dbe6dd;margin:0 0 10px}.miniStat{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:13px;color:#c7d2ca;margin:7px 0}.bar{height:7px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;background:#f5d27a;width:0%}
+.main{padding:24px 28px 42px;max-width:1320px;width:100%;margin:auto}.top{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;margin-bottom:18px}.title h2{font-size:30px;margin:0;letter-spacing:0}.title p{margin:6px 0 0;color:var(--muted)}.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.iconBtn,.primary,.ghost{border-radius:8px;border:1px solid var(--line);height:40px;padding:0 12px;background:var(--panel);color:var(--ink)}.primary{background:var(--green);color:#fff;border-color:var(--green)}.ghost.active{background:#17201b;color:#fff}.search{width:min(420px,100%);border:1px solid var(--line);border-radius:8px;height:42px;padding:0 12px;background:#fff}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}.section h3{font-size:16px;margin:0 0 12px}.fieldMap{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}.tile{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fff;min-height:112px}.tile.active{outline:3px solid rgba(47,111,85,.18);border-color:#7aa98c}.tile strong{font-size:24px;display:block}.tile span{font-size:13px;color:var(--muted)}.formal{background:#eef3ea;border-left:5px solid var(--green);padding:13px;border-radius:8px;font-size:14px}.formal b{display:block;margin-bottom:5px}.daily{display:grid;gap:12px}.wisdomHead{display:flex;align-items:start;justify-content:space-between;gap:10px}.badge{display:inline-flex;align-items:center;gap:6px;height:28px;border-radius:999px;background:#eef3ea;color:#285944;padding:0 10px;font-size:12px;font-weight:700}.zh{font-size:24px;font-weight:800;margin:6px 0 4px}.en{font-size:20px;color:var(--blue);font-weight:750;margin:0}.rows{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.row{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fbfcfa}.row b{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.dialog{font-family:Georgia,"Times New Roman",serif;color:#24322b}.checklist{display:grid;gap:9px}.check{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff}.check input{width:18px;height:18px;margin-top:3px}.wordGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.word{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff}.word b{display:block;color:var(--green)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{border:1px solid var(--line);border-radius:999px;background:#fff;padding:8px 12px}.tab.active{background:#17201b;color:#fff}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}.card h4{font-size:15px;margin:0 0 8px}.card p{margin:0;color:var(--muted);font-size:14px}.list{display:grid;gap:10px;max-height:520px;overflow:auto;padding-right:4px}.item{border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}.item small{color:var(--muted)}.learnPanel{display:grid;gap:12px}.grammar{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.srs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.srs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px}.srs strong{display:block;color:var(--gold);font-size:20px}.footerNote{margin-top:16px;color:var(--muted);font-size:13px}.hidden{display:none!important}
+@media(max-width:980px){.app{grid-template-columns:1fr}.rail{position:relative;height:auto}.grid{grid-template-columns:1fr}.fieldMap,.cards{grid-template-columns:repeat(2,1fr)}.wordGrid{grid-template-columns:repeat(2,1fr)}.top{display:grid}.tools{justify-content:flex-start}}
+@media(max-width:620px){.main{padding:16px}.rows,.grammar,.srs,.fieldMap,.cards{grid-template-columns:1fr}.title h2{font-size:24px}.zh{font-size:20px}.en{font-size:17px}.item{grid-template-columns:1fr}.search{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="rail">
+<div class="brand"><div class="mark">Σ</div><div><h1>Euler Life Wisdom OS</h1><p>離線雙語人生智慧系統</p></div></div>
+<nav class="nav" id="nav"></nav>
+<div class="railBlock">
+<h2>今日內化進度</h2>
+<div class="miniStat"><span>知道</span><span id="knowPct">0%</span></div><div class="bar"><span id="knowBar"></span></div>
+<div class="miniStat"><span>練習</span><span id="practicePct">0%</span></div><div class="bar"><span id="practiceBar"></span></div>
+<div class="miniStat"><span>分享</span><span id="sharePct">0%</span></div><div class="bar"><span id="shareBar"></span></div>
+</div>
+<div class="railBlock">
+<h2>離線資料庫</h2>
+<div class="miniStat"><span>智慧條目</span><span>500</span></div>
+<div class="miniStat"><span>英文學習包</span><span>500</span></div>
+<div class="miniStat"><span>複習節點</span><span>9</span></div>
+</div>
+</aside>
+<main class="main">
+<div class="top">
+<div class="title"><h2 id="pageTitle">0 Mother Field 母體</h2><p id="pageSub">從場域理解人生：你不是孤立個體，而是在關係、制度、資訊與環境中生成。</p></div>
+<div class="tools">
+<input class="search" id="search" placeholder="搜尋智慧、英文、單字、任務">
+<button class="ghost active" id="modeDaily">每日</button>
+<button class="ghost" id="modeLibrary">資料庫</button>
+<button class="ghost" id="modeReview">複習</button>
+<button class="primary" id="speakBtn">朗讀</button>
+</div>
+</div>
+<section class="fieldMap" id="fieldMap"></section>
+<div id="dailyView" class="grid">
+<section class="section">
+<div class="formal"><b>數學意義與人生詮釋需清楚分開</b>歐拉恆等式 e^(iπ)+1=0 是複分析中的正式數學結果，連結自然常數 e、虛數單位 i、圓周率 π、乘法單位 1、加法單位 0。APP 中的 Mother Field、Identity、Growth、Inner World、Cycle 是教育用的人生哲學延伸，不是數學定理本身。</div>
+<div class="daily" style="margin-top:16px">
+<div class="wisdomHead"><span class="badge" id="entryBadge">001</span><button class="iconBtn" id="markHard">加入錯題本</button></div>
+<div class="zh" id="zh"></div>
+<p class="en" id="en"></p>
+<div class="rows">
+<div class="row"><b>生活例子</b><span id="life"></span></div>
+<div class="row"><b>英文例句</b><span id="example"></span></div>
+<div class="row dialog"><b>英文會話</b><span id="dialog"></span></div>
+<div class="row"><b>AI 朗讀稿</b><span id="script"></span></div>
+<div class="row"><b>第一性原理</b><span id="principle"></span></div>
+<div class="row"><b>世界模型</b><span id="world"></span></div>
+</div>
+</div>
+</section>
+<aside class="section learnPanel">
+<h3>今日任務與反思</h3>
+<div class="checklist" id="checks"></div>
+</aside>
+</div>
+<div id="libraryView" class="hidden">
+<section class="section">
+<h3>五大智慧資料庫</h3>
+<div class="tabs" id="tabs"></div>
+<div class="list" id="list"></div>
+</section>
+</div>
+<div id="reviewView" class="hidden grid">
+<section class="section">
+<h3>錯題本</h3>
+<div class="list" id="hardList"></div>
+</section>
+<aside class="section">
+<h3>複習系統</h3>
+<div class="srs" id="srs"></div>
+<p class="footerNote">複習節點：今天、昨天、三天、七天、十四天、三十天、九十天、一百八十天、一年。所有紀錄只存在此瀏覽器，不需要 AI Token。</p>
+</aside>
+</div>
+</main>
+</div>
+<script>
+const modules=[
+{key:"field",symbol:"0",name:"Mother Field",zh:"母體",color:"#2f6f55",sub:"從場域理解人生：你不是孤立個體，而是在關係、制度、資訊與環境中生成。"},
+{key:"identity",symbol:"1",name:"Identity",zh:"自我",color:"#a66b18",sub:"建立穩定但可更新的自我，不被情緒、評價與短期失敗定義。"},
+{key:"growth",symbol:"e",name:"Growth",zh:"複利成長",color:"#2d638e",sub:"小行動在時間中累積，能力不是一次爆發，而是可重複的系統。"},
+{key:"inner",symbol:"i",name:"Inner World",zh:"內在世界",color:"#6d5b9a",sub:"情緒、信念、注意力與敘事，決定你如何解讀同一個世界。"},
+{key:"cycle",symbol:"π",name:"Cycle",zh:"生命週期",color:"#b24a3b",sub:"看見循環、節奏、錯誤與更新，讓人生從重複受困變成螺旋上升。"}
+];
+const wisdomSeeds={
+field:[["真正的改變常從看見場域開始。","Real change often begins with seeing the field.","環境會放大習慣，也會限制選擇。"],["先改變輸入，再期待輸出改變。","Change the input before expecting a different output.","每天看的內容會改變你能想到的答案。"],["人不是孤島，而是系統中的節點。","A person is not an island but a node in a system.","同學、家人、平台與制度都會影響你的行動。"],["問題常不在個人，而在結構。","The problem is often not the person but the structure.","把手機放遠比責怪自己更有效。"],["好的場域讓好選擇變容易。","A good field makes good choices easier.","把書放在桌上，閱讀就少一道阻力。"]],
+identity:[["你不是標籤，你是可以更新的系統。","You are not a label; you are an updatable system.","一次失敗不等於你就是失敗者。"],["自我感越清楚，選擇越不混亂。","The clearer your identity is, the less confused your choices become.","知道自己重視什麼，就不容易被比較拖走。"],["真正的自信來自可重複的證據。","Real confidence comes from repeatable evidence.","每天完成小承諾，比空喊相信自己更有力。"],["不要用短期情緒定義長期人生。","Do not define a long life by a short emotion.","今天低潮不代表你沒有未來。"],["身份不是找到的，而是練出來的。","Identity is not found; it is practiced.","你透過每天的行動成為某種人。"]],
+growth:[["複利不是速度，而是不停止。","Compound growth is not speed; it is not stopping.","每天多背五個字，一年後會有巨大差距。"],["小進步會在時間裡變大。","Small progress becomes large through time.","十分鐘閱讀看似微小，累積後會改變理解力。"],["能力來自反覆，而不是靈感。","Ability comes from repetition, not inspiration.","口說不是想通後才練，而是練了才順。"],["系統勝過一時意志力。","Systems beat temporary willpower.","固定時間讀英文，比等有心情更可靠。"],["成長的本質是回饋迴路。","The essence of growth is a feedback loop.","做、檢查、修正、再做，能力就會上升。"]],
+inner:[["情緒是訊號，不是命令。","Emotions are signals, not commands.","緊張提醒你重視，不代表你必須逃避。"],["注意力在哪裡，人生就往哪裡長。","Where your attention goes, your life grows.","一直看缺點，會錯過可行的下一步。"],["信念會決定你看見的可能性。","Beliefs shape the possibilities you can see.","相信英文能練，就會開始找方法。"],["內在敘事改變，外在行動才會改變。","When the inner story changes, outer action changes.","把我不行改成我正在學，行動會變輕。"],["先安頓內在，再處理外在。","Settle the inner world before handling the outer world.","深呼吸後再回訊息，通常比較不後悔。"]],
+cycle:[["人生不是直線，而是週期。","Life is not a straight line but a cycle.","努力、疲累、修復、再出發，本來就是節奏。"],["錯誤若被記錄，就會變成模型。","When errors are recorded, they become models.","錯題本不是羞辱你，而是幫你升級。"],["每個結束都在準備下一次開始。","Every ending prepares the next beginning.","段考後的檢討，比成績本身更重要。"],["週期感讓你不被短期波動嚇倒。","A sense of cycles keeps you from fearing short-term swings.","低潮來時，知道它會過去，就能保持行動。"],["更新不是否定過去，而是重組經驗。","Updating is not denying the past but reorganizing experience.","過去的錯可以成為下一版策略。"]]
+};
+const vocab=["change","system","growth","habit","choice","identity","practice","belief","attention","cycle","feedback","evidence","structure","action","reflection","agency","update","principle","model","compound"];
+const roots={change:"change- 改變",system:"syn- together + histanai stand",growth:"grow + th 名詞尾",habit:"habit- 持有、習慣",choice:"choose 的名詞",identity:"idem 相同",practice:"pract- 行動",belief:"believe + f",attention:"ad- toward + tend stretch",cycle:"kyklos 圓",feedback:"feed + back",evidence:"e- out + videre see",structure:"struct build",action:"act do",reflection:"re- back + flect bend",agency:"agent 行動者",update:"up + date",principle:"princip first",model:"mod measure",compound:"com- together + pound place"};
+const phrases=["let go of","build up","move forward","pay attention to","learn from","turn into","keep track of","start with","focus on","come from"];
+function makeEntries(){
+ let all=[]; modules.forEach((m,mi)=>{for(let i=1;i<=100;i++){let s=wisdomSeeds[m.key][(i-1)%5];let n=String(mi*100+i).padStart(3,"0");let w=[0,1,2,3,4].map(x=>vocab[(i+x+mi*3)%vocab.length]);let phrase=phrases[(i+mi)%phrases.length];all.push({id:n,module:m.key,symbol:m.symbol,moduleName:m.name,zh:s[0],en:s[1],life:s[2],example:s[1].replace(".","")+" in daily life.",dialog:`A: Why does this matter?\nB: Because it helps you ${phrase} your next action.`,script:`Read slowly: ${s[1]} Pause. Think of one real moment today. Say it again with confidence.`,task:`今天用 ${m.symbol} ${m.name} 的角度，完成一個可被看見的小行動。`,reflection:`今天哪一個選擇最能代表你的下一版自己？`,principle:"先找不可再拆的原因，再設計最小可行行動。",essence:"人生能力來自輸入、判斷、行動、回饋與更新的循環。",mechanism:"注意力選擇資訊，資訊形成信念，信念推動行動，行動產生證據。",world:`${m.name} 模型：用 ${m.symbol} 觀察自己與世界的互動。`,words:w.map((word,idx)=>({word,kk:`/${word.slice(0,2)}-${word.slice(2)}/`,root:roots[word]||"核心字",rel:vocab[(i+idx+7)%vocab.length]})),phrases:[phrase,phrases[(i+2)%phrases.length],phrases[(i+4)%phrases.length]],grammar:"主詞 + 動詞 + 補語，適合用來表達抽象觀念與生活建議。",pattern:"抽象名詞 + often/before/when + 動作，建立可套用的英文論述句型。",exam:"學測重點：抽象名詞、轉折邏輯、句意推論、生活化寫作延伸。",toeic:"多益重點：職場自我管理、問題解決、流程改善與簡潔表達。",translation:s[0],natural:s[0],literal:"逐字理解：依英文詞序拆解核心名詞、動詞與介系詞片語。",writing:`I can apply this idea by choosing one small action and reviewing the result tonight.`,speaking:`Today I will say: ${s[1]}`});}});return all;
+}
+const entries=makeEntries();let currentModule="field";let current=entries[0];let mode="daily";
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+function qs(id){return document.getElementById(id)}
+function renderNav(){qs("nav").innerHTML=modules.map(m=>`<button class="${m.key===currentModule?"active":""}" data-module="${m.key}"><span class="sym">${m.symbol}</span><span>${m.name}<br><small>${m.zh}</small></span></button>`).join("");qs("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>selectModule(b.dataset.module));}
+function renderFieldMap(){qs("fieldMap").innerHTML=modules.map(m=>`<button class="tile ${m.key===currentModule?"active":""}" data-module="${m.key}"><strong style="color:${m.color}">${m.symbol}</strong><b>${m.name}</b><span>${m.zh}</span></button>`).join("");qs("fieldMap").querySelectorAll("button").forEach(b=>b.onclick=()=>selectModule(b.dataset.module));}
+function selectModule(key){currentModule=key;current=entries.find(e=>e.module===key);let m=modules.find(x=>x.key===key);qs("pageTitle").textContent=`${m.symbol} ${m.name} ${m.zh}`;qs("pageSub").textContent=m.sub;renderNav();renderFieldMap();renderDaily();renderLibrary();}
+function renderDaily(){qs("entryBadge").textContent=`${current.id} ${current.moduleName}`;["zh","en","life","example","dialog","script","principle","world"].forEach(k=>qs(k).textContent=current[k]);qs("checks").innerHTML=[current.task,current.reflection,current.speaking,current.writing,"把不熟單字、片語或句型加入錯題本。"].map((t,i)=>`<label class="check"><input type="checkbox" data-check="${i}"><span>${t}</span></label>`).join("");qs("checks").querySelectorAll("input").forEach(x=>x.onchange=updateProgress);}
+function renderLibrary(){qs("tabs").innerHTML=modules.map(m=>`<button class="tab ${m.key===currentModule?"active":""}" data-module="${m.key}">${m.symbol} ${m.name}</button>`).join("");qs("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>selectModule(b.dataset.module));let q=qs("search").value.trim().toLowerCase();let data=entries.filter(e=>e.module===currentModule).filter(e=>!q||[e.zh,e.en,e.life,e.task,...e.words.map(w=>w.word)].join(" ").toLowerCase().includes(q));qs("list").innerHTML=data.map(e=>`<button class="item" data-id="${e.id}"><b>${e.id}</b><span>${e.zh}<br><small>${e.en}</small></span><small>${e.words.map(w=>w.word).join(" / ")}</small></button>`).join("");qs("list").querySelectorAll("button").forEach(b=>b.onclick=()=>{current=entries.find(e=>e.id===b.dataset.id);showMode("daily");renderDaily();});}
+function renderReview(){let hard=store.get("hard",[]);qs("hardList").innerHTML=hard.length?hard.map(id=>{let e=entries.find(x=>x.id===id);return `<button class="item" data-id="${id}"><b>${id}</b><span>${e.zh}<br><small>${e.en}</small></span><small>複習</small></button>`}).join(""):"<p class='footerNote'>尚未加入不熟內容。遇到不熟單字、片語、文法或句型時，按「加入錯題本」。</p>";qs("hardList").querySelectorAll("button").forEach(b=>b.onclick=()=>{current=entries.find(e=>e.id===b.dataset.id);selectModule(current.module);showMode("daily");});let nodes=["今天","昨天","三天","七天","十四天","三十天","九十天","一百八十天","一年"];qs("srs").innerHTML=nodes.map((n,i)=>`<div><strong>${hard.length?Math.ceil(hard.length/(i+1)):0}</strong><span>${n}</span></div>`).join("");}
+function showMode(next){mode=next;["daily","library","review"].forEach(m=>qs(`${m}View`).classList.toggle("hidden",m!==next));qs("modeDaily").classList.toggle("active",next==="daily");qs("modeLibrary").classList.toggle("active",next==="library");qs("modeReview").classList.toggle("active",next==="review");if(next==="library")renderLibrary();if(next==="review")renderReview();}
+function updateProgress(){let checked=[...qs("checks").querySelectorAll("input")].filter(x=>x.checked).length;let pct=Math.round(checked/5*100);qs("knowPct").textContent=Math.min(100,pct*2)+"%";qs("practicePct").textContent=pct+"%";qs("sharePct").textContent=(checked>=4?100:checked*20)+"%";qs("knowBar").style.width=Math.min(100,pct*2)+"%";qs("practiceBar").style.width=pct+"%";qs("shareBar").style.width=(checked>=4?100:checked*20)+"%";}
+qs("modeDaily").onclick=()=>showMode("daily");qs("modeLibrary").onclick=()=>showMode("library");qs("modeReview").onclick=()=>showMode("review");qs("search").oninput=()=>{if(mode!=="library")showMode("library");else renderLibrary();};
+qs("markHard").onclick=()=>{let hard=store.get("hard",[]);if(!hard.includes(current.id))hard.unshift(current.id);store.set("hard",hard);qs("markHard").textContent="已加入錯題本";setTimeout(()=>qs("markHard").textContent="加入錯題本",1200);renderReview();};
+function englishAudioText(){return [current.en,current.example,current.dialog,current.script,current.speaking,current.writing].join(". ").replace(/A:|B:/g,"");}
+qs("speakBtn").onclick=()=>{if("speechSynthesis" in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(englishAudioText());u.lang="en-US";u.rate=.86;speechSynthesis.speak(u);}};
+let todayIndex=Math.floor((new Date().setHours(0,0,0,0)/86400000)%100);current=entries.find(e=>e.module===currentModule&&Number(e.id.slice(1))%100===todayIndex)||entries[0];
+renderNav();renderFieldMap();renderDaily();renderLibrary();renderReview();updateProgress();
+</script>
+</body>
+</html>
+
